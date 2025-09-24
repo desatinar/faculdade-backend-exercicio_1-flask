@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Geladeira Inteligente - Detectar Contaminação</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #f0f4f8, #d9e4ec);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        select:focus {
+            border-color: #2980b9;
+            outline: none;
+            box-shadow: 0 0 3px rgba(41, 128, 185, 0.5);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background: #2980b9;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        input[type="submit"]:hover {
+            background: #1f6391;
+        }
+
+        /* Responsividade */
+        @media (max-width: 500px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Geladeira Inteligente - Detectar Contaminação</h1>
+        <form action="/detect_contamination" method="POST">
+            <label for="temperature">Temperatura da geladeira:</label>
+            <select name="temperature" id="temperature" required>
+                <option value="low">Baixa</option>
+                <option value="normal">Normal</option>
+                <option value="high">Alta</option>
+            </select>
+            <br>
+            <label for="has_mold">Presença de mofo:</label>
+            <select name="has_mold" id="has_mold" required>
+                <option value="yes">Sim</option>
+                <option value="no">Não</option>
+            </select>
+            <br>
+            <label for="expired_food">Alimentos fora da validade:</label>
+            <select name="expired_food" id="expired_food" required>
+                <option value="yes">Sim</option>
+                <option value="no">Não</option>
+            </select>
+            <br>
+            <input type="submit" value="Detectar">
+        </form>
+    </div>
+</body>
+
+</html>
